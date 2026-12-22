@@ -5,13 +5,16 @@ import "./styles/index.css";
 
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {RouterProvider, createRouter} from "@tanstack/react-router";
+import {authKeys} from "./features/auth/queries/authQueryOptions";
 import {routeTree} from "./routeTree.gen";
+import {supabase} from "./services/supabase";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
       retry: false,
+      staleTime: 1000 * 60 * 5,
     },
   },
 });
@@ -24,6 +27,14 @@ const router = createRouter({
   },
   defaultPreload: "intent", // بيعمل preload لما تعمل hover على اللينك
   defaultPreloadStaleTime: 0, // مهم مع TanStack Query عشان يسيب إدارة الـ caching للـ QueryClient
+});
+
+// مزامنة تسجيل الخروج أو انتهاء الجلسة مع كاش TanStack Query والـ Router
+supabase.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") {
+    queryClient.setQueryData(authKeys.currentUser, null);
+    router.invalidate();
+  }
 });
 
 // 3. تسجيل الـ Router عشان الـ Type Safety في المشروع كله
