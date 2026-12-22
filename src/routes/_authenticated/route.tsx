@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated")({
 function RouteComponent() {
   return (
     <div className="flex h-screen bg-background">
-      <div className="shrink-0 bg-surface m-4 rounded-(--radius)">
+      <div className="shrink-0 bg-surface m-4 rounded-(--sidebar-radius)">
         <Sidebar />
       </div>
 

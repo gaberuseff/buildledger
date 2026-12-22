@@ -13,7 +13,7 @@
   /* Theme Colors (Light Mode) */
   --accent: oklch(0 0 0);
   --accent-foreground: oklch(99.11% 0 0);
-  --background: oklch(93.48% 0.00105 11.62);
+  --background: oklch(97.02% 0 0);
   --border: oklch(90% 0 0);
   --danger: oklch(65.32% 0.2328 355.28);
   --danger-foreground: oklch(99.11% 0 0);
@@ -45,8 +45,9 @@
   --accent-soft-foreground: oklch(0 0 0);
 
   /* Border Radius */
-  --radius: 1.75rem;
-  --field-radius: 0.75rem;
+  --radius: 0.75rem;
+  --field-radius: 1rem;
+  --sidebar-radius: 1.75rem;
 }
 
 .dark,

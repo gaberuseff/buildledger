@@ -1,6 +1,5 @@
-import {Link} from "@tanstack/react-router";
-import {RouterButtonLink} from "./RouterButtonLink";
 import {Icon} from "@iconify/react";
+import {RouterButtonLink} from "./RouterButtonLink";
 
 const links = [
   {label: "الرئيسية", href: "/", icon: "akar-icons:home-alt1"},
@@ -11,8 +10,8 @@ const links = [
 
 function Sidebar() {
   return (
-    <aside className="w-64 h-full p-4 flex flex-col gap-6 rounded-(--radius)">
-      <Link to="/" className="flex items-center gap-3 px-2 py-1">
+    <aside className="w-64 h-full p-4 flex flex-col gap-6">
+      <div className="flex items-center gap-3 px-2 py-1">
         <img
           src="/logo.webp"
           alt="BuildLedger Logo"
@@ -21,7 +20,7 @@ function Sidebar() {
         <span className="text-lg font-semibold tracking-tight text-foreground">
           BuildLedger
         </span>
-      </Link>
+      </div>
 
       <ul className="space-y-2">
         {links.map((link, index) => (
